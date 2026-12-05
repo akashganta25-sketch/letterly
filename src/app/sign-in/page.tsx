@@ -43,7 +43,7 @@ export default function SignInPage() {
     const res = await fetch("/api/auth/signin", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "demo@mailcheap.ai", password: "password123" }),
+      body: JSON.stringify({ email: "demo@letterly.ai", password: "password123" }),
     });
     if (res.ok) {
       router.push("/dashboard");

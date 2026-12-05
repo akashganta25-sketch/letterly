@@ -5,7 +5,7 @@ import crypto from "crypto";
 const prisma = new PrismaClient();
 
 async function main() {
-  const existing = await prisma.user.findUnique({ where: { email: "demo@mailcheap.ai" } });
+  const existing = await prisma.user.findUnique({ where: { email: "demo@letterly.ai" } });
   if (existing) {
     console.log("Demo workspace already seeded.");
     return;
@@ -15,7 +15,7 @@ async function main() {
 
   const user = await prisma.user.create({
     data: {
-      email: "demo@mailcheap.ai",
+      email: "demo@letterly.ai",
       name: "Marc",
       passwordHash,
       plan: "starter",
@@ -31,7 +31,7 @@ async function main() {
       slug: "unicorne",
       description: "The fastest growing startups on TrustMRR, every week. Every number is verified revenue.",
       fromName: "Unicorne",
-      fromEmail: "hello@unicorne.mailcheap.ai",
+      fromEmail: "hello@unicorne.letterly.ai",
       themeId: "classic",
       accentColor: "#171717",
       headingFont: "sans",
