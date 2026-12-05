@@ -25,9 +25,10 @@ export function Footer() {
           <div>
             <p className="text-[13px] font-semibold mb-3">Compare</p>
             <ul className="space-y-2 text-[13px] text-[var(--muted-foreground)]">
-              <li><Link href="/compare#beehiiv" className="hover:text-[var(--foreground)]">Letterly vs beehiiv</Link></li>
-              <li><Link href="/compare#mailcheap" className="hover:text-[var(--foreground)]">Letterly vs MailCheap</Link></li>
-              <li><Link href="/compare#kit" className="hover:text-[var(--foreground)]">Letterly vs Kit</Link></li>
+              <li><Link href="/compare/beehiiv" className="hover:text-[var(--foreground)]">Letterly vs beehiiv</Link></li>
+              <li><Link href="/compare/mailcheap" className="hover:text-[var(--foreground)]">Letterly vs MailCheap</Link></li>
+              <li><Link href="/compare/substack" className="hover:text-[var(--foreground)]">Letterly vs Substack</Link></li>
+              <li><Link href="/migrate/beehiiv" className="hover:text-[var(--foreground)]">Migrate from beehiiv</Link></li>
             </ul>
           </div>
           <div>
