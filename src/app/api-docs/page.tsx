@@ -29,14 +29,14 @@ export default function ApiDocsPage() {
             <Terminal className="h-5 w-5" /> MCP Server Endpoint (<code className="text-[15px]">POST /api/mcp</code>)
           </h2>
           <p className="text-[14px] text-[var(--muted-foreground)]">
-            Connect Claude Desktop, Cursor, ChatGPT, or Codex directly to your MailCheap workspace. Exposed tools:{" "}
+            Connect Claude Desktop, Cursor, ChatGPT, or Codex directly to your Letterly workspace. Exposed tools:{" "}
             <code>create_campaign</code>, <code>schedule_campaign</code>, <code>get_campaign_report</code>, and{" "}
             <code>import_contacts</code>.
           </p>
           <pre className="rounded-xl bg-neutral-950 text-neutral-100 p-4 text-[12.5px] overflow-x-auto font-mono">
 {`{
   "mcpServers": {
-    "mailcheap": {
+    "letterly": {
       "url": "https://your-domain.com/api/mcp",
       "headers": {
         "Authorization": "Bearer mc_live_your_key_here"

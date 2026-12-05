@@ -41,7 +41,7 @@ export async function POST(request: Request) {
             slug: uniqueSlug,
             description: `Weekly notes and updates from ${name}.`,
             fromName: newsletterName,
-            fromEmail: `hello@${uniqueSlug}.mailcheap.ai`,
+            fromEmail: `hello@${uniqueSlug}.letterly.ai`,
             themeId: "classic",
             dkimVerified: true,
             spfVerified: true,

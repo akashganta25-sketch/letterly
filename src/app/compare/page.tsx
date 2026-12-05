@@ -5,11 +5,11 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 const ROWS = [
-  { subs: "4,000 subscribers", mailcheap: "$19", beehiiv: "$109", mailchimp: "$75", ghost: "$79", kit: "$79", savings: "83%" },
-  { subs: "10,000 subscribers", mailcheap: "$19", beehiiv: "$109", mailchimp: "$135", ghost: "$199", kit: "$119", savings: "83%" },
-  { subs: "25,000 subscribers", mailcheap: "$39", beehiiv: "$299", mailchimp: "$265", ghost: "$249", kit: "$239", savings: "87%" },
-  { subs: "50,000 subscribers", mailcheap: "$79", beehiiv: "$499", mailchimp: "$540", ghost: "$399", kit: "$379", savings: "84%" },
-  { subs: "100,000 subscribers", mailcheap: "$79", beehiiv: "$599", mailchimp: "$800", ghost: "$599", kit: "$679", savings: "87%" },
+  { subs: "4,000 subscribers", letterly: "$19", beehiiv: "$109", mailcheap: "$75", kit: "$79", savings: "83%" },
+  { subs: "10,000 subscribers", letterly: "$19", beehiiv: "$109", mailcheap: "$135", kit: "$119", savings: "83%" },
+  { subs: "25,000 subscribers", letterly: "$39", beehiiv: "$299", mailcheap: "$265", kit: "$239", savings: "87%" },
+  { subs: "50,000 subscribers", letterly: "$79", beehiiv: "$499", mailcheap: "$540", kit: "$379", savings: "84%" },
+  { subs: "100,000 subscribers", letterly: "$79", beehiiv: "$599", mailcheap: "$800", kit: "$679", savings: "87%" },
 ];
 
 export default function ComparePage() {
@@ -19,10 +19,10 @@ export default function ComparePage() {
       <main className="flex-1 mx-auto max-w-5xl px-4 sm:px-6 py-16 w-full">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
-            MailCheap vs beehiiv, Mailchimp, Ghost & Kit
+            Letterly vs beehiiv, MailCheap & Kit
           </h1>
           <p className="mt-3 text-[16px] text-[var(--muted-foreground)]">
-            Other tools bill you for dormant subscribers. MailCheap bills you only for the emails you send.
+            Other tools bill you for dormant subscribers. Letterly bills you only for the emails you send.
           </p>
         </div>
 
@@ -32,10 +32,9 @@ export default function ComparePage() {
               <thead className="border-b border-[var(--border)] bg-[var(--site)] text-[12px] uppercase tracking-wider text-[var(--muted-foreground)]">
                 <tr>
                   <th className="px-5 py-3.5">List size (weekly send)</th>
-                  <th className="px-5 py-3.5 text-[var(--foreground)]">MailCheap</th>
+                  <th className="px-5 py-3.5 text-[var(--foreground)]">Letterly</th>
                   <th className="px-5 py-3.5">beehiiv</th>
-                  <th className="px-5 py-3.5">Mailchimp</th>
-                  <th className="px-5 py-3.5">Ghost</th>
+                  <th className="px-5 py-3.5">MailCheap</th>
                   <th className="px-5 py-3.5">Kit</th>
                   <th className="px-5 py-3.5">You save</th>
                 </tr>
@@ -45,11 +44,10 @@ export default function ComparePage() {
                   <tr key={r.subs} className="hover:bg-[var(--site)]/60">
                     <td className="px-5 py-3.5 font-medium">{r.subs}</td>
                     <td className="px-5 py-3.5 font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
-                      {r.mailcheap}/mo
+                      {r.letterly}/mo
                     </td>
                     <td className="px-5 py-3.5 text-[var(--muted-foreground)] line-through tabular-nums">{r.beehiiv}/mo</td>
-                    <td className="px-5 py-3.5 text-[var(--muted-foreground)] line-through tabular-nums">{r.mailchimp}/mo</td>
-                    <td className="px-5 py-3.5 text-[var(--muted-foreground)] line-through tabular-nums">{r.ghost}/mo</td>
+                    <td className="px-5 py-3.5 text-[var(--muted-foreground)] line-through tabular-nums">{r.mailcheap}/mo</td>
                     <td className="px-5 py-3.5 text-[var(--muted-foreground)] line-through tabular-nums">{r.kit}/mo</td>
                     <td className="px-5 py-3.5 font-semibold text-emerald-600 dark:text-emerald-400">Up to {r.savings}</td>
                   </tr>
@@ -78,8 +76,8 @@ export default function ComparePage() {
             </ul>
           </div>
 
-          <div id="mailchimp" className="surface-card rounded-2xl p-6">
-            <h2 className="text-xl font-semibold">Why switch from Mailchimp?</h2>
+          <div id="mailcheap" className="surface-card rounded-2xl p-6">
+            <h2 className="text-xl font-semibold">Why switch from MailCheap?</h2>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />

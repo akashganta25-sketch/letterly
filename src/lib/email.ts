@@ -56,7 +56,7 @@ function escapeHtml(str: string): string {
     .replace(/"/g, "&quot;");
 }
 
-export function renderBlocksToHtml(blocks: EditorBlock[], newsletterName = "MailCheap"): string {
+export function renderBlocksToHtml(blocks: EditorBlock[], newsletterName = "Letterly"): string {
   const body = blocks
     .map((b) => {
       switch (b.type) {

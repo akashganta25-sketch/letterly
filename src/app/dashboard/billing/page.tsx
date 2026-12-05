@@ -17,7 +17,7 @@ export default function BillingPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("checkout") === "success") {
-      setMessage("Payment successful! Your MailCheap subscription is now active.");
+      setMessage("Payment successful! Your Letterly subscription is now active.");
     } else if (params.get("checkout") === "canceled") {
       setError("Checkout was canceled. Your current plan has not changed.");
     }

@@ -176,13 +176,13 @@ export default function ContactsPage() {
         <form onSubmit={runImport} className="surface-card rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[15px] font-semibold">Import from beehiiv, Substack, or Mailchimp</h2>
+              <h2 className="text-[15px] font-semibold">Import from beehiiv, Substack, or MailCheap</h2>
               <p className="text-[12.5px] text-[var(--muted-foreground)]">
                 Automatic spam protection filters out typos (e.g. gmial.com), disposable inboxes, and role addresses.
               </p>
             </div>
             <div className="flex gap-1.5">
-              {["beehiiv", "substack", "mailchimp"].map((src) => (
+              {["beehiiv", "substack", "mailcheap"].map((src) => (
                 <button
                   key={src}
                   type="button"

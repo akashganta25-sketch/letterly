@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     ? body.blocks
     : [
         { id: "b1", type: "h1", content: subject },
-        { id: "b2", type: "paragraph", content: String(body.content || "Draft created via MailCheap API.") },
+        { id: "b2", type: "paragraph", content: String(body.content || "Draft created via Letterly API.") },
       ];
 
   const campaign = await prisma.campaign.create({

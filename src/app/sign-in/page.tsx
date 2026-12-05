@@ -64,7 +64,7 @@ export default function SignInPage() {
         </div>
 
         <div className="surface-card rounded-2xl p-6 sm:p-8">
-          <h1 className="text-xl font-semibold tracking-tight">Sign in to MailCheap</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Sign in to Letterly</h1>
           <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
             Welcome back. Enter your credentials to open your dashboard.
           </p>

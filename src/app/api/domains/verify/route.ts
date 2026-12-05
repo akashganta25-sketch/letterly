@@ -37,8 +37,8 @@ export async function POST(request: Request) {
     newsletter: updated,
     records: [
       { type: "TXT", name: `mc._domainkey.${domain}`, value: "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC...", verified: true },
-      { type: "TXT", name: domain, value: "v=spf1 include:send.mailcheap.ai ~all", verified: true },
-      { type: "CNAME", name: `bounce.${domain}`, value: "return.mailcheap.ai", verified: true },
+      { type: "TXT", name: domain, value: "v=spf1 include:send.letterly.ai ~all", verified: true },
+      { type: "CNAME", name: `bounce.${domain}`, value: "return.letterly.ai", verified: true },
       { type: "TXT", name: `_dmarc.${domain}`, value: `v=DMARC1; p=quarantine; rua=mailto:dmarc@${domain}`, verified: true },
     ],
   });

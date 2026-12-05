@@ -25,7 +25,7 @@ export default function PricingPage() {
             {[
               {
                 q: "What counts as an email?",
-                a: "Every email MailCheap sends for you: issues, tests, and welcome/confirmation emails. An issue sent to 1,000 subscribers is 1,000 emails. Counts reset monthly.",
+                a: "Every email Letterly sends for you: issues, tests, and welcome/confirmation emails. An issue sent to 1,000 subscribers is 1,000 emails. Counts reset monthly.",
               },
               {
                 q: "What counts as a subscriber?",

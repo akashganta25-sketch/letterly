@@ -13,9 +13,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "MailCheap · Run your newsletter 83% cheaper than beehiiv",
+  title: "Letterly · Run your newsletter 83% cheaper than beehiiv",
   description:
-    "You pay for the emails you send, not for dormant subscribers. At 4,000 subscribers, MailCheap is 83% cheaper than beehiiv and 75% cheaper than Mailchimp. From $19 a month.",
+    "You pay for the emails you send, not for dormant subscribers. At 4,000 subscribers, Letterly is 83% cheaper than beehiiv and 75% cheaper than MailCheap. From $19 a month.",
 };
 
 export default function RootLayout({

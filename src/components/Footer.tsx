@@ -25,10 +25,9 @@ export function Footer() {
           <div>
             <p className="text-[13px] font-semibold mb-3">Compare</p>
             <ul className="space-y-2 text-[13px] text-[var(--muted-foreground)]">
-              <li><Link href="/compare#beehiiv" className="hover:text-[var(--foreground)]">MailCheap vs beehiiv</Link></li>
-              <li><Link href="/compare#mailchimp" className="hover:text-[var(--foreground)]">MailCheap vs Mailchimp</Link></li>
-              <li><Link href="/compare#ghost" className="hover:text-[var(--foreground)]">MailCheap vs Ghost</Link></li>
-              <li><Link href="/compare#kit" className="hover:text-[var(--foreground)]">MailCheap vs Kit</Link></li>
+              <li><Link href="/compare#beehiiv" className="hover:text-[var(--foreground)]">Letterly vs beehiiv</Link></li>
+              <li><Link href="/compare#mailcheap" className="hover:text-[var(--foreground)]">Letterly vs MailCheap</Link></li>
+              <li><Link href="/compare#kit" className="hover:text-[var(--foreground)]">Letterly vs Kit</Link></li>
             </ul>
           </div>
           <div>
@@ -41,7 +40,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--border)] pt-6 text-[12px] text-[var(--muted-foreground)]">
-          <p>© {new Date().getFullYear()} MailCheap. Built for independent creators & AI agents.</p>
+          <p>© {new Date().getFullYear()} Letterly. Built for independent creators & AI agents.</p>
           <p>No &ldquo;Powered by&rdquo; badge on any plan.</p>
         </div>
       </div>

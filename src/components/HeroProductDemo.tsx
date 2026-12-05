@@ -68,7 +68,7 @@ export function HeroProductDemo() {
             <span className="h-2.5 w-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
           </div>
           <div className="rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-0.5 text-[11px] text-[var(--muted-foreground)] font-mono">
-            mailcheap.ai/{tab === "write" ? "campaigns/6f3a9c" : tab}
+            letterly.ai/{tab === "write" ? "campaigns/6f3a9c" : tab}
           </div>
           <div className="w-10" />
         </div>
@@ -77,7 +77,7 @@ export function HeroProductDemo() {
           {/* App Sidebar */}
           <aside className="hidden md:flex md:col-span-2 flex-col justify-between border-r border-[var(--border)] bg-[var(--sidebar)] p-3 text-[12px]">
             <div className="space-y-0.5">
-              <div className="px-2 py-1.5 font-semibold text-[13px] mb-2">MailCheap</div>
+              <div className="px-2 py-1.5 font-semibold text-[13px] mb-2">Letterly</div>
               {[
                 { label: "Overview", active: tab === "stats" },
                 { label: "Campaigns", active: tab === "write" || tab === "schedule" },
@@ -336,7 +336,7 @@ export function HeroProductDemo() {
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-5">
                   <span className="font-semibold text-[15px]">Unicorne</span>
                   <span className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-0.5 text-[11px] font-mono text-[var(--muted-foreground)]">
-                    unicorne.mailcheap.ai
+                    unicorne.letterly.ai
                   </span>
                 </div>
                 <div className="text-center py-4">

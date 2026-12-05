@@ -20,7 +20,7 @@ export function BrandLogo({ size = 24 }: { size?: number }) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="text-[15px]">MailCheap</span>
+      <span className="text-[15px]">Letterly</span>
     </span>
   );
 }

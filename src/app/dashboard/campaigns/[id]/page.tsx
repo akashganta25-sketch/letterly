@@ -88,7 +88,7 @@ export default function CampaignEditorPage({ params }: { params: Promise<{ id: s
         id: `b-${Date.now()}`,
         type,
         content: defaults[type],
-        url: type === "button" ? "https://mailcheap.ai" : undefined,
+        url: type === "button" ? "https://letterly.ai" : undefined,
       },
     ]);
     setShowSlashMenu(false);

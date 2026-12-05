@@ -26,19 +26,19 @@ const FAQS = [
   },
   {
     q: "Why do you charge per email and not per subscriber?",
-    a: "Because sending emails is what costs money. Storing a subscriber costs almost nothing. Most newsletter tools charge per subscriber so you keep paying for people who stopped reading months ago. With MailCheap, you only pay for the emails you actually send.",
+    a: "Because sending emails is what costs money. Storing a subscriber costs almost nothing. Most newsletter tools charge per subscriber so you keep paying for people who stopped reading months ago. With Letterly, you only pay for the emails you actually send.",
   },
   {
     q: "How does it work with my AI agent?",
-    a: "Connect MailCheap in Claude, ChatGPT, Cursor, or Codex using our built-in MCP server (/api/mcp) or REST API (/api/v1/*). Your agent can draft issues, send tests, schedule campaigns, import contacts, and pull open/click reports.",
+    a: "Connect Letterly in Claude, ChatGPT, Cursor, or Codex using our built-in MCP server (/api/mcp) or REST API (/api/v1/*). Your agent can draft issues, send tests, schedule campaigns, import contacts, and pull open/click reports.",
   },
   {
-    q: "Can I bring my list from beehiiv, Substack or Mailchimp?",
-    a: "Yes. Export your subscribers as a CSV and drop it into the Contacts page. MailCheap automatically filters out typos like gmial.com, disposable inboxes, duplicates, and spam traps in seconds.",
+    q: "Can I bring my list from beehiiv, Substack or MailCheap?",
+    a: "Yes. Export your subscribers as a CSV and drop it into the Contacts page. Letterly automatically filters out typos like gmial.com, disposable inboxes, duplicates, and spam traps in seconds.",
   },
   {
     q: "Do I need my own domain?",
-    a: "No. You can start immediately from hello@your-newsletter.mailcheap.ai with a hosted website at /n/your-newsletter, and attach your own custom domain anytime.",
+    a: "No. You can start immediately from hello@your-newsletter.letterly.ai with a hosted website at /n/your-newsletter, and attach your own custom domain anytime.",
   },
 ];
 
@@ -55,16 +55,16 @@ export default function HomePage() {
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">83% cheaper</span> than beehiiv
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] font-medium">
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">75% cheaper</span> than Mailchimp
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">75% cheaper</span> than MailCheap
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] font-medium">
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">75% cheaper</span> than Ghost
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">75% cheaper</span> than Kit
             </span>
           </div>
 
           <h1 className="mx-auto max-w-3xl text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.08]">
             Run your newsletter up to{" "}
-            <span className="font-editorial italic font-normal">83% cheaper</span> than beehiiv, Mailchimp and Ghost
+            <span className="font-editorial italic font-normal">83% cheaper</span> than MailCheap and beehiiv
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-[16px] sm:text-[17px] text-[var(--muted-foreground)] leading-relaxed">
@@ -112,7 +112,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
           <div className="surface-card rounded-2xl p-6 sm:p-8 text-center">
             <blockquote className="font-editorial text-xl sm:text-2xl leading-snug max-w-2xl mx-auto">
-              &ldquo;Moved to MailCheap. Cancelled beehiiv / ActiveCampaign same weekend.{" "}
+              &ldquo;Moved to Letterly. Cancelled beehiiv / MailCheap same weekend.{" "}
               <span className="underline decoration-emerald-500/60 decoration-2 underline-offset-4">
                 $380/mo now $19.
               </span>
@@ -160,7 +160,7 @@ export default function HomePage() {
               {
                 icon: <Upload className="h-4 w-4" />,
                 title: "1-minute CSV import",
-                desc: "Bring your list from beehiiv, Substack, or Mailchimp. Typos like gmial.com, disposable inboxes, and spam traps stay out.",
+                desc: "Bring your list from beehiiv, Substack, or MailCheap. Typos like gmial.com, disposable inboxes, and spam traps stay out.",
               },
               {
                 icon: <ShieldCheck className="h-4 w-4" />,
@@ -265,7 +265,7 @@ export default function HomePage() {
                   Your AI agent can do everything you can
                 </h2>
                 <p className="mt-3 text-[14px] text-[var(--muted-foreground)] leading-relaxed">
-                  Connect MailCheap to Claude, ChatGPT, Cursor, or Codex via our native MCP endpoint{" "}
+                  Connect Letterly to Claude, ChatGPT, Cursor, or Codex via our native MCP endpoint{" "}
                   <code className="rounded bg-[var(--secondary)] px-1.5 py-0.5 text-[12px]">/api/mcp</code> or REST API.
                 </p>
                 <div className="mt-5 space-y-2 text-[13px]">

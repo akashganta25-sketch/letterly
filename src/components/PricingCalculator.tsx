@@ -150,15 +150,15 @@ export function PricingCalculator({
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted-foreground)]">vs Mailchimp (${comp.mailchimp}/mo)</span>
+              <span className="text-[var(--muted-foreground)]">vs MailCheap (${comp.mailchimp}/mo)</span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                 {comp.mailchimpSavings}% cheaper
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted-foreground)]">vs Ghost (${comp.ghost}/mo)</span>
+              <span className="text-[var(--muted-foreground)]">vs Kit (${comp.kit}/mo)</span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                {comp.ghostSavings}% cheaper
+                {comp.kitSavings}% cheaper
               </span>
             </div>
           </div>

@@ -104,8 +104,8 @@ export default function DomainsPage() {
             <tbody className="divide-y divide-[var(--border)] font-mono text-[12px]">
               {[
                 { type: "TXT", name: `mc._domainkey.${activeDomain}`, value: "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4..." },
-                { type: "TXT", name: activeDomain, value: "v=spf1 include:send.mailcheap.ai ~all" },
-                { type: "CNAME", name: `bounce.${activeDomain}`, value: "return.mailcheap.ai" },
+                { type: "TXT", name: activeDomain, value: "v=spf1 include:send.letterly.ai ~all" },
+                { type: "CNAME", name: `bounce.${activeDomain}`, value: "return.letterly.ai" },
                 { type: "TXT", name: `_dmarc.${activeDomain}`, value: `v=DMARC1; p=quarantine; rua=mailto:dmarc@${activeDomain}` },
               ].map((rec) => (
                 <tr key={rec.name}>

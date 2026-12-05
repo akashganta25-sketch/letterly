@@ -46,7 +46,7 @@ export function buildLineItem(
         interval: billingCycle === "yearly" ? "year" : "month",
       },
       product_data: {
-        name: `MailCheap ${plan.name} (${plan.emailsPerMonth.toLocaleString()} emails/mo)`,
+        name: `Letterly ${plan.name} (${plan.emailsPerMonth.toLocaleString()} emails/mo)`,
         description: `Up to ${plan.subscribers.toLocaleString()} subscribers · Every feature included · No Powered by badge`,
       },
     },
