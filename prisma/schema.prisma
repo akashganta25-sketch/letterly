@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String       @id @default(cuid())
+  email               String       @unique
+  name                String
+  passwordHash        String
+  plan                String       @default("starter") // starter | growth | pro | scale | max | ultra
+  billingCycle        String       @default("monthly") // monthly | yearly
+  emailsSentThisMonth Int          @default(0)
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  sessions    Session[]
+  newsletters Newsletter[]
+  apiKeys     ApiKey[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Newsletter {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name                String
+  slug                String   @unique
+  description         String   @default("")
+  fromName            String
+  fromEmail           String
+  themeId             String   @default("classic") // classic | broadsheet | midnight | garden | sunset | studio | ink | paper
+  accentColor         String   @default("#171717")
+  headingFont         String   @default("sans") // sans | serif
+  customDomain        String?
+  domainVerified      Boolean  @default(false)
+  dkimVerified        Boolean  @default(false)
+  spfVerified         Boolean  @default(false)
+  dmarcVerified       Boolean  @default(false)
+  doubleOptIn         Boolean  @default(true)
+  welcomeEmailEnabled Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  contacts    Contact[]
+  segments    Segment[]
+  campaigns   Campaign[]
+  automations Automation[]
+}
+
+model Contact {
+  id             String     @id @default(cuid())
+  newsletterId   String
+  newsletter     Newsletter @relation(fields: [newsletterId], references: [id], onDelete: Cascade)
+  email          String
+  firstName      String?
+  lastName       String?
+  company        String?
+  status         String     @default("active") // active | unsubscribed | bounced | pending | cleaned
+  tagsJson       String     @default("[]")
+  fieldsJson     String     @default("{}")
+  emailsReceived Int        @default(0)
+  opensCount     Int        @default(0)
+  clicksCount    Int        @default(0)
+  subscribedAt   DateTime   @default(now())
+  lastOpenedAt   DateTime?
+
+  emailLogs EmailLog[]
+
+  @@unique([newsletterId, email])
+}
+
+model Segment {
+  id           String     @id @default(cuid())
+  newsletterId String
+  newsletter   Newsletter @relation(fields: [newsletterId], references: [id], onDelete: Cascade)
+  name         String
+  description  String     @default("")
+  filterJson   String     @default("{}")
+  createdAt    DateTime   @default(now())
+}
+
+model Campaign {
+  id                String     @id @default(cuid())
+  newsletterId      String
+  newsletter        Newsletter @relation(fields: [newsletterId], references: [id], onDelete: Cascade)
+  subject           String
+  previewText       String     @default("")
+  slug              String
+  blocksJson        String     @default("[]")
+  contentHtml       String     @default("")
+  status            String     @default("draft") // draft | scheduled | sending | sent | paused
+  scheduledFor      DateTime?
+  sentAt            DateTime?
+  isPublicWeb       Boolean    @default(true)
+  totalSent         Int        @default(0)
+  totalDelivered    Int        @default(0)
+  totalOpened       Int        @default(0)
+  totalClicked      Int        @default(0)
+  totalBounced      Int        @default(0)
+  totalUnsubscribed Int        @default(0)
+  spamComplaints    Int        @default(0)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  emailLogs EmailLog[]
+}
+
+model Automation {
+  id             String     @id @default(cuid())
+  newsletterId   String
+  newsletter     Newsletter @relation(fields: [newsletterId], references: [id], onDelete: Cascade)
+  name           String
+  triggerType    String     @default("subscriber_joined") // subscriber_joined | tag_added | inactive_60d
+  status         String     @default("active") // active | paused | draft
+  stepsJson      String     @default("[]")
+  enrolledCount  Int        @default(0)
+  completedCount Int        @default(0)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  keyHash    String    @unique
+  keyPrefix  String
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+model EmailLog {
+  id         String    @id @default(cuid())
+  campaignId String?
+  campaign   Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  contactId  String?
+  contact    Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  toEmail    String
+  subject    String
+  status     String    @default("delivered") // delivered | bounced | opened | clicked | test
+  openedAt   DateTime?
+  clickedAt  DateTime?
+  createdAt  DateTime  @default(now())
+}
