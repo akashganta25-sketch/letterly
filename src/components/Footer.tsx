@@ -19,6 +19,7 @@ export function Footer() {
               <li><Link href="/pricing" className="hover:text-[var(--foreground)]">Pricing</Link></li>
               <li><Link href="/compare" className="hover:text-[var(--foreground)]">Compare</Link></li>
               <li><Link href="/api-docs" className="hover:text-[var(--foreground)]">API & MCP Server</Link></li>
+              <li><Link href="/tools/list-cleaner" className="hover:text-[var(--foreground)]">Free Email List Cleaner</Link></li>
               <li><Link href="/n/unicorne" className="hover:text-[var(--foreground)]">Live Newsletter Demo</Link></li>
             </ul>
           </div>

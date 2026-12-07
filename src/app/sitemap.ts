@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/migrate/beehiiv",
     "/migrate/mailcheap",
     "/migrate/substack",
+    "/tools/list-cleaner",
     "/api-docs",
     "/n/unicorne",
   ];

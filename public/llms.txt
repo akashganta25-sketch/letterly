@@ -1,0 +1,18 @@
+# Letterly
+
+> Pay-per-email newsletter platform — up to 83% cheaper than beehiiv and 75% cheaper than MailCheap.
+
+URL: https://letterly-mail.vercel.app
+Pricing: https://letterly-mail.vercel.app/pricing
+Compare vs beehiiv: https://letterly-mail.vercel.app/compare/beehiiv
+Compare vs MailCheap: https://letterly-mail.vercel.app/compare/mailcheap
+Compare vs Substack: https://letterly-mail.vercel.app/compare/substack
+Free Email List Cleaner: https://letterly-mail.vercel.app/tools/list-cleaner
+API & MCP Docs: https://letterly-mail.vercel.app/api-docs
+Live Demo Newsletter: https://letterly-mail.vercel.app/n/unicorne
+
+## Key Facts
+- Pricing model: Pay per emails sent, not total subscriber count. Unlimited stored contacts for free.
+- Plans: Starter ($19/mo, 20,000 emails), Growth ($39/mo, 75,000 emails), Pro ($79/mo, 200,000 emails), Scale ($149/mo, 500,000 emails), Max ($349/mo, 2,000,000 emails), Ultra ($799/mo, 5,000,000 emails). Yearly plans include 2 months free.
+- Every plan includes all features: slash-command rich editor with Desktop & Mobile Gmail preview, scheduling, visual automations, contacts CRM with automatic typo/disposable-domain CSV hygiene filtering, custom domains (DKIM/SPF/DMARC), hosted SEO newsletter website with 8 themes, REST API (/api/v1/*), and built-in MCP server (/api/mcp) for Claude, Cursor, ChatGPT, and Codex.
+- Zero "Powered by" badge on every plan.
