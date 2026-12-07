@@ -17,6 +17,8 @@ model User {
   emailsSentThisMonth  Int          @default(0)
   stripeCustomerId     String?      @unique
   stripeSubscriptionId String?      @unique
+  polarCustomerId      String?      @unique
+  polarSubscriptionId  String?      @unique
   subscriptionStatus   String       @default("inactive") // inactive | active | trialing | past_due | canceled
   createdAt            DateTime     @default(now())
   updatedAt           DateTime     @updatedAt

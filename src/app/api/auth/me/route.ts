@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
+import { isPolarConfigured } from "@/lib/polar";
 import { isStripeConfigured } from "@/lib/stripe";
 
 export async function GET() {
@@ -16,6 +17,8 @@ export async function GET() {
       billingCycle: user.billingCycle,
       emailsSentThisMonth: user.emailsSentThisMonth,
       subscriptionStatus: user.subscriptionStatus,
+      hasPolarCustomer: Boolean(user.polarCustomerId),
+      polarConfigured: isPolarConfigured(),
       hasStripeCustomer: Boolean(user.stripeCustomerId),
       stripeConfigured: isStripeConfigured(),
       newsletters: user.newsletters,

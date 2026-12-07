@@ -8,8 +8,8 @@ export default function BillingPage() {
   const [plan, setPlan] = useState("starter");
   const [sent, setSent] = useState(0);
   const [subscriptionStatus, setSubscriptionStatus] = useState("inactive");
-  const [hasStripeCustomer, setHasStripeCustomer] = useState(false);
-  const [stripeConfigured, setStripeConfigured] = useState(false);
+  const [hasPolarCustomer, setHasPolarCustomer] = useState(false);
+  const [polarConfigured, setPolarConfigured] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,8 +29,8 @@ export default function BillingPage() {
           setPlan(d.user.plan);
           setSent(d.user.emailsSentThisMonth || 0);
           setSubscriptionStatus(d.user.subscriptionStatus || "inactive");
-          setHasStripeCustomer(Boolean(d.user.hasStripeCustomer));
-          setStripeConfigured(Boolean(d.user.stripeConfigured));
+          setHasPolarCustomer(Boolean(d.user.hasPolarCustomer));
+          setPolarConfigured(Boolean(d.user.polarConfigured));
         }
       });
   }, []);
@@ -40,25 +40,25 @@ export default function BillingPage() {
     setMessage("");
     setError("");
     try {
-      const res = await fetch("/api/stripe/checkout", {
+      const res = await fetch("/api/polar/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan: planId, billingCycle: billing }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Could not start checkout");
+        setError(data.error || "Could not start Polar checkout");
         setBusy(false);
         return;
       }
-      if (data.mode === "stripe" && data.url) {
+      if (data.mode === "polar" && data.url) {
         window.location.href = data.url;
         return;
       }
       setPlan(planId);
       setMessage(data.message || `Plan updated to ${planId.toUpperCase()} (${billing}).`);
     } catch {
-      setError("Network error while connecting to billing.");
+      setError("Network error while connecting to Polar billing.");
     } finally {
       setBusy(false);
     }
@@ -68,10 +68,10 @@ export default function BillingPage() {
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/stripe/portal", { method: "POST" });
+      const res = await fetch("/api/polar/portal", { method: "POST" });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Unable to open Stripe billing portal");
+        setError(data.error || "Unable to open Polar customer portal");
         setBusy(false);
         return;
       }
@@ -79,7 +79,7 @@ export default function BillingPage() {
         window.location.href = data.url;
       }
     } catch {
-      setError("Network error opening billing portal.");
+      setError("Network error opening customer portal.");
       setBusy(false);
     }
   };
@@ -97,34 +97,34 @@ export default function BillingPage() {
                   : "bg-[var(--secondary)] text-[var(--muted-foreground)]"
               }`}
             >
-              {subscriptionStatus === "inactive" ? "No card on file" : subscriptionStatus}
+              {subscriptionStatus === "inactive" ? "No active subscription" : subscriptionStatus}
             </span>
           </div>
           <p className="text-[14px] text-[var(--muted-foreground)] mt-0.5">
-            You have sent <strong>{sent.toLocaleString()}</strong> emails this billing month. Switch tiers or cancel anytime.
+            You have sent <strong>{sent.toLocaleString()}</strong> emails this billing month. Powered by Polar.sh (global tax & VAT handled automatically).
           </p>
         </div>
 
-        {hasStripeCustomer && stripeConfigured && (
+        {hasPolarCustomer && polarConfigured && (
           <button
             onClick={openPortal}
             disabled={busy}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] font-medium hover:bg-[var(--secondary)] cursor-pointer"
           >
             <CreditCard className="h-3.5 w-3.5" />
-            Manage billing in Stripe
+            Manage billing in Polar
             <ExternalLink className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
 
-      {!stripeConfigured && (
+      {!polarConfigured && (
         <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-[13px] text-amber-800 dark:text-amber-300">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>
-            <strong>Stripe Checkout is ready:</strong> Add <code>STRIPE_SECRET_KEY</code> and{" "}
-            <code>STRIPE_WEBHOOK_SECRET</code> to your <code>.env</code> to accept live card payments. Until then,
-            selecting a plan switches tiers locally for testing.
+            <strong>Polar.sh Checkout is ready:</strong> Add <code>POLAR_ACCESS_TOKEN</code>,{" "}
+            <code>POLAR_WEBHOOK_SECRET</code>, and your <code>POLAR_PRODUCT_*</code> IDs to Vercel Environment
+            Variables to collect live global payments.
           </span>
         </div>
       )}
